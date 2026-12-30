@@ -11,6 +11,9 @@ export default defineConfig({
   output: 'server', // Set output to server
   adapter: vercel(), // Use the Vercel adapter
   integrations: [react()],
+  security: {
+    checkOrigin: true
+  },
 
   vite: {
     plugins: [tailwindcss()]

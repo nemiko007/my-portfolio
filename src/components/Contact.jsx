@@ -97,6 +97,17 @@ const Contact = () => {
                     className="max-w-2xl mx-auto bg-white p-8 rounded-2xl shadow-2xl shadow-pink-100 border-2 border-pink-200"
                 >
                     <fieldset disabled={isRateLimited}>
+                        {/* Honeypot field to deter simple automated bots */}
+                        <div className="hidden" aria-hidden="true">
+                            <label htmlFor="website">Website</label>
+                            <input
+                                type="text"
+                                id="website"
+                                name="website"
+                                tabIndex={-1}
+                                autoComplete="off"
+                            />
+                        </div>
                         <div className="mb-6">
                             <label
                                 htmlFor="name"
@@ -109,6 +120,7 @@ const Contact = () => {
                                 id="name"
                                 name="name"
                                 autoComplete="name"
+                                maxLength={100}
                                 className="w-full px-4 py-3 bg-pink-50 rounded-lg border-2 border-pink-200 focus:outline-none focus:ring-4 focus:ring-pink-300 focus:border-pink-400 transition-all"
                                 placeholder="ギャル子"
                                 required
@@ -126,6 +138,7 @@ const Contact = () => {
                                 id="email"
                                 name="email"
                                 autoComplete="email"
+                                maxLength={254}
                                 value={email}
                                 onChange={handleEmailChange}
                                 className={`w-full px-4 py-3 bg-pink-50 rounded-lg border-2 ${
@@ -153,6 +166,7 @@ const Contact = () => {
                                 id="message"
                                 name="message"
                                 rows="5"
+                                maxLength={5000}
                                 className="w-full px-4 py-3 bg-pink-50 rounded-lg border-2 border-pink-200 focus:outline-none focus:ring-4 focus:ring-pink-300 focus:border-pink-400 transition-all"
                                 placeholder="アゲな感じでメッセージ書いてね！"
                                 required
